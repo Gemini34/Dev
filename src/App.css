@@ -1,38 +1,291 @@
-.App {
-  text-align: center;
+/* ==================== */
+/* General Layout */
+.app {
+  display: flex; /* flex layout for sidebar + main content */
+  height: 100vh; /* full viewport height */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* readable font */
+  background: #fff; /* white background */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ==================== */
+/* Sidebar Styles */
+.sidebar {
+  background: linear-gradient(180deg, #6a11cb, #2575fc); /* purple gradient for style */
+  color: white; /* text color */
+  padding: 20px 10px; /* space inside */
+  transition: width 0.3s ease; /* smooth collapse/expand */
+  overflow: hidden; /* hide content overflow when collapsed */
+  border-radius: 25px; /* rounded edges */
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.sidebar.collapsed h2 {
+  display: none; /* hide title when sidebar is collapsed */
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+.sidebar-header {
+  display: flex; /* flex layout for header */
+  justify-content: space-between; /* push title + toggle to edges */
+  align-items: center; /* vertical align */
+  box-sizing: border-box; 
+  color: #6a11cb;
+}
+
+/* Toggle button for sidebar collapse */
+.toggle-btn {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 1.2rem;
+  border-radius: 50%;
+  padding: 5px 10px;
+  transition: background 0.3s;
+}
+
+.toggle-btn:hover {
+  background: rgba(255,255,255,0.4); /* hover effect */
+}
+
+.sidebar h2 {
+  size: 30px; 
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+}
+
+/* Sidebar navigation buttons */
+.sidebar ul {
+  list-style: none; /* remove bullets */
+  padding: 0;
+  font-size: 18px;
+}
+
+.sidebar li {
+  margin: 10px 0; /* space between links */
+}
+
+.sidebar-btn {
+  display: block;
+  width: 100%;
+  background: white;
+  color: #6a11cb;
+  padding: 10px 15px;
+  margin-bottom: 12px;
+  border-radius: 8px; /* rounded button */
+  text-align: left;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: 0.2s;
+}
+
+.sidebar-btn:hover {
+  background: #e0d4f7; /* light purple hover */
+  transform: scale(1.02); /* slightly grow on hover */
+}
+
+/* ==================== */
+/* Main Content */
+.main {
+  flex: 1; /* take remaining width */
+  padding: 30px; 
+  background: #faf6ff; /* light purple */
+  overflow-y: auto; /* scroll if content too big */
+}
+
+.content h2 {
+  margin-bottom: 15px;
+  color: #6a11cb;
+}
+
+/* ==================== */
+/* Task Items */
+.task-item {
+  background: white;
+  padding: 12px;
+  margin-bottom: 10px;
+  display: flex; /* left + right alignment */
+  justify-content: space-between; 
+  border-radius: 8px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1); /* subtle shadow */
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  transition: 0.3s;
+}
+
+.task-item.done span {
+  text-decoration: line-through; /* visually mark as completed */
+  color: gray;
+}
+
+/* Task Buttons */
+.actions button {
+  margin-left: 10px;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.actions button:first-child {
+  background: #6a11cb; /* purple edit/toggle button */
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.actions button:last-child {
+  background: #e74c3c; /* red delete button */
+  color: white;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.actions button:hover {
+  opacity: 0.85; /* hover effect */
+}
+
+/* ==================== */
+/* Add Task Form */
+.task-form {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.task-form input {
+  flex: 1; /* take all available width */
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px 0 0 6px;
+  outline: none; /* remove default focus */
+}
+
+.task-form button {
+  background: #6a11cb;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 0 6px 6px 0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.task-form button:hover {
+  background: #5311a8; /* darker purple hover */
+}
+
+/* ==================== */
+/* Dashboard Columns */
+.dashboard-column{
+  display: flex; 
+  gap: 50px; /* space between columns */
+  margin-top: 20px;
+  flex-wrap: wrap; /* wrap if small screen */
+}
+
+.column {
+  background: white;
+  flex: 1 1 40%; /* grow/shrink + base width */
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  gap: 120px;
+}
+
+.column h3{
+  color:#6a11cb;
+  margin-bottom: 20px;
+}
+
+.column.ongoing {
+  border-left:4px solid #6a11cb; /* purple accent for ongoing */
+}
+
+.column.completed {
+  border-left: 4px solid #28a745; /* green accent for completed */
+}
+
+.column.total{
+  border-left: 4px solid blue; /* blue accent for total */
+}
+
+/* ==================== */
+/* Add Project Button (Floating) */
+.add-project{
+  position: fixed; /* always at bottom-right */
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.add-project button{
+  background: linear-gradient(135deg, #6a11cb, rgb(215, 180, 215));
+  border: none;
+  color: black;
+  font-size: 2rem;
+  font-weight: bold;
+  border-radius:50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 2000; /* float above everything */
+}
+
+.add-project button:hover{
+  transform: scale(1.1); /* grow on hover */
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+
+/* ==================== */
+/* Projects List Box */
+.projects-list {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f4f0ff; /* light purple bg for box */
+  border: 2px solid #6a11cb; /* purple border */
+  border-radius: 12px;
+}
+
+.projects-list h3 {
+  color: #6a11cb; 
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.projects-list ul {
+  list-style: none; 
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px; /* space between project cards */
+}
+
+.projects-list li {
+  background: white; 
+  border-left: 4px solid #6a11cb; 
+  border-radius: 8px;
+  padding: 15px 20px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  flex: 1 1 200px; /* responsive width */
+}
+
+.projects-list li:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.projects-list li button {
+  all: unset; /* remove default button styling */
+  width: 100%;
+  display: block;
+  text-align: left;
+  font-size: 1rem;
+  color: #6a11cb;
+  font-weight: 500;
+}
+
+.projects-list li button:hover {
+  text-decoration: underline; /* hint that it's clickable */
 }
